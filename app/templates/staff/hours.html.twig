@@ -1,0 +1,18 @@
+{% extends 'base.html.twig' %}
+{% block title %}Working hours · Nordstreet{% endblock %}
+{% block body %}
+    <h1>Working hours</h1>
+    <p>Times are in {{ zone.name|replace({'_': ' '}) }}. Leave a day empty if you do not work.</p>
+    {% set names = {1: 'Monday', 2: 'Tuesday', 3: 'Wednesday', 4: 'Thursday', 5: 'Friday', 6: 'Saturday', 7: 'Sunday'} %}
+    {{ form_start(form, {attr: {class: 'stack'}}) }}
+        {{ form_errors(form) }}
+        {{ form_row(form.slotMinutes) }}
+        {% for weekday, day in form.days %}
+            <fieldset>
+                <legend>{{ names[weekday] }}</legend>
+                <div class="pair">{{ form_row(day.opens) }}{{ form_row(day.closes) }}</div>
+            </fieldset>
+        {% endfor %}
+        <button class="main">Save</button>
+    {{ form_end(form) }}
+{% endblock %}

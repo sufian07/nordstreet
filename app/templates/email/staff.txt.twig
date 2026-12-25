@@ -1,0 +1,12 @@
+{% autoescape false %}
+{{ booking.active ? 'New appointment' : 'Cancelled appointment' }}
+
+{{ booking.startsAt|date('l j F Y, H:i', zone) }} to {{ booking.endsAt|date('H:i', zone) }} ({{ zone.name }})
+{{ booking.customerName }}, {{ booking.customerEmail }}
+{% if booking.note %}
+
+{{ booking.note }}
+{% endif %}
+
+All bookings: {{ url('staff') }}
+{% endautoescape %}

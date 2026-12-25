@@ -1,0 +1,45 @@
+{% extends 'base.html.twig' %}
+{% block title %}{{ staff.name }} · Nordstreet{% endblock %}
+{% block body %}
+    <h1>{{ staff.name }}</h1>
+    <p>Choose a time for a {{ staff.slotMinutes }}-minute appointment.</p>
+
+    <form method="get" class="zone">
+        <input type="hidden" name="from" value="{{ from|date('Y-m-d', false) }}">
+        <label for="tz">Times are shown in</label>
+        <select id="tz" name="tz">
+            {% for name in zones %}<option value="{{ name }}" {% if name == zone.name %}selected{% endif %}>{{ name|replace({'_': ' '}) }}</option>{% endfor %}
+        </select>
+        <button>Change</button>
+        <button type="button" id="mine" hidden></button>
+    </form>
+
+    <nav class="weeks" aria-label="Dates">
+        {% if previous %}<a rel="prev" href="{{ path('slots', {slug: staff.slug, from: previous|date('Y-m-d', false), tz: zone.name}) }}">Earlier</a>{% endif %}
+        <span>{{ from|date('j F', false) }} to {{ until|date('j F Y', false) }}</span>
+        {% if next %}<a rel="next" href="{{ path('slots', {slug: staff.slug, from: next|date('Y-m-d', false), tz: zone.name}) }}">Later</a>{% endif %}
+    </nav>
+
+    {% for slots in days %}
+        <h2>{{ slots[0].start|date('l j F', zone) }}</h2>
+        <ul class="slots">
+            {% for slot in slots %}
+                <li><a href="{{ path('book', {slug: staff.slug, start: slot.key, tz: zone.name}) }}">{{ slot.start|date('H:i', zone) }}</a></li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>There are no free times in these days.{% if next %} Try later dates.{% endif %}</p>
+    {% endfor %}
+
+    <script>
+        // Offers the visitor's own time zone. Without JavaScript the list still works.
+        const mine = Intl.DateTimeFormat().resolvedOptions().timeZone;
+        const list = document.getElementById('tz');
+        const button = document.getElementById('mine');
+        if (mine && mine !== list.value && [...list.options].some(option => option.value === mine)) {
+            button.textContent = 'Use my time zone (' + mine.replaceAll('_', ' ') + ')';
+            button.hidden = false;
+            button.addEventListener('click', () => { list.value = mine; list.form.submit(); });
+        }
+    </script>
+{% endblock %}

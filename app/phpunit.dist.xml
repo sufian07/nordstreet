@@ -6,6 +6,9 @@
         <server name="SHELL_VERBOSITY" value="-1" force="true"/>
         <server name="KERNEL_CLASS" value="App\Kernel"/>
     </php>
+    <extensions>
+        <bootstrap class="DAMA\DoctrineTestBundle\PHPUnit\PHPUnitExtension"/>
+    </extensions>
     <testsuites>
         <testsuite name="all"><directory>tests</directory></testsuite>
     </testsuites>

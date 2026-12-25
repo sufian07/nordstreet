@@ -1,0 +1,8 @@
+{% autoescape false %}
+Hello {{ booking.customerName }},
+
+Your appointment with {{ booking.staff.name }} on {{ booking.startsAt|date('l j F Y, H:i', zone) }} ({{ zone.name }}) is cancelled.
+
+Book another time:
+{{ url('slots', {slug: booking.staff.slug, tz: zone.name}) }}
+{% endautoescape %}

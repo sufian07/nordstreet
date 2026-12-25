@@ -1,0 +1,1 @@
+{% macro range(start, end, zone) %}<time datetime="{{ start|date('c', zone) }}">{{ start|date('l j F Y, H:i', zone) }}</time> to {{ end|date('H:i', zone) }} ({{ zone.name|replace({'_': ' '}) }}){% endmacro %}

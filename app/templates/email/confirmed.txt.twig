@@ -1,0 +1,13 @@
+{% autoescape false %}
+Hello {{ booking.customerName }},
+
+Your appointment with {{ booking.staff.name }} is booked.
+
+{{ booking.startsAt|date('l j F Y, H:i', zone) }} to {{ booking.endsAt|date('H:i', zone) }}
+Time zone: {{ zone.name }}
+
+See or cancel it here:
+{{ url('booking', {token: token}) }}
+
+Anyone with this link can cancel the appointment, so please don't forward it.
+{% endautoescape %}

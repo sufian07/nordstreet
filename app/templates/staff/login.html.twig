@@ -1,0 +1,12 @@
+{% extends 'base.html.twig' %}
+{% block title %}Staff sign-in · Nordstreet{% endblock %}
+{% block body %}
+    <h1>Staff sign-in</h1>
+    {% if error %}<p class="flash error" role="alert">{{ error.messageKey|replace(error.messageData) }}</p>{% endif %}
+    <form method="post" class="stack">
+        <div><label for="email">Email</label><input id="email" type="email" name="_username" value="{{ email }}" autocomplete="username" required autofocus></div>
+        <div><label for="password">Password</label><input id="password" type="password" name="_password" autocomplete="current-password" required></div>
+        <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+        <button class="main">Sign in</button>
+    </form>
+{% endblock %}

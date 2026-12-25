@@ -1,0 +1,18 @@
+{% extends 'base.html.twig' %}
+{% import '_time.html.twig' as times %}
+{% block title %}Your appointment · Nordstreet{% endblock %}
+{% block body %}
+    <h1>{{ booking.active ? 'Your appointment' : 'This appointment is cancelled' }}</h1>
+    <p class="note">{{ booking.staff.name }}, {{ times.range(booking.startsAt, booking.endsAt, zone) }}.</p>
+    {% if booking.active %}
+        <p>We are sending the details to {{ booking.customerEmail }}. Keep this page or that email: anyone who has the link can cancel the appointment.</p>
+    {% endif %}
+    {% if can_cancel %}
+        <form method="post" action="{{ path('cancel', {token: token}) }}">
+            <input type="hidden" name="_token" value="{{ csrf_token('cancel') }}">
+            <button>Cancel this appointment</button>
+        </form>
+    {% elseif not booking.active %}
+        <p><a href="{{ path('slots', {slug: booking.staff.slug, tz: zone.name}) }}">Book another time</a></p>
+    {% endif %}
+{% endblock %}

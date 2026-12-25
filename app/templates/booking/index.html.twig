@@ -1,0 +1,15 @@
+{% extends 'base.html.twig' %}
+{% block title %}Book an appointment · Nordstreet{% endblock %}
+{% block body %}
+    <h1>Book an appointment</h1>
+    {% if people %}
+        <p>Who would you like to see?</p>
+        <ul class="people">
+            {% for person in people %}
+                <li><a href="{{ path('slots', {slug: person.slug}) }}"><strong>{{ person.name }}</strong> <span>{{ person.slotMinutes }} minutes</span></a></li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>There is nobody to book yet.</p>
+    {% endif %}
+{% endblock %}
