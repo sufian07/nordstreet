@@ -1,10 +1,14 @@
 {% extends 'base.html.twig' %}
 {% import '_time.html.twig' as times %}
 {% block title %}Your appointment · Nordstreet{% endblock %}
+{% block width %}narrow{% endblock %}
 {% block body %}
     <h1>{{ booking.active ? 'Your appointment' : 'This appointment is cancelled' }}</h1>
-    <p class="note">{{ booking.staff.name }}, {{ times.range(booking.startsAt, booking.endsAt, zone) }}.</p>
+    <div class="split">
+    <div class="house visit{{ booking.active ? '' : ' off' }}">{{ times.visit(booking.staff.name, booking.startsAt, booking.endsAt, zone) }}</div>
+    <div class="panel">
     {% if booking.active %}
+        <p><strong>See you there, {{ booking.customerName }}.</strong></p>
         <p>We are sending the details to {{ booking.customerEmail }}. Keep this page or that email: anyone who has the link can cancel the appointment.</p>
     {% endif %}
     {% if can_cancel %}
@@ -13,6 +17,9 @@
             <button>Cancel this appointment</button>
         </form>
     {% elseif not booking.active %}
-        <p><a href="{{ path('slots', {slug: booking.staff.slug, tz: zone.name}) }}">Book another time</a></p>
+        <p>The time is free for someone else now.</p>
+        <p><a class="button" href="{{ path('slots', {slug: booking.staff.slug, tz: zone.name}) }}">Book another time</a></p>
     {% endif %}
+    </div>
+    </div>
 {% endblock %}

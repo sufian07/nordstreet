@@ -1,12 +1,18 @@
 {% extends 'base.html.twig' %}
 {% import '_time.html.twig' as times %}
 {% block title %}Your details · Nordstreet{% endblock %}
+{% block width %}narrow{% endblock %}
 {% block body %}
     <h1>Your details</h1>
-    <p class="note">{{ staff.name }}, {{ times.range(slot.start, slot.end, zone) }}.
-        <a href="{{ path('slots', {slug: staff.slug, tz: zone.name}) }}">Choose another time</a></p>
-    {{ form_start(form, {attr: {class: 'stack'}}) }}
+    <p class="lead">Almost done. We will email you a confirmation.</p>
+    <div class="split">
+    <div class="house visit">
+        {{ times.visit(staff.name, slot.start, slot.end, zone) }}
+        <p><small><a href="{{ path('slots', {slug: staff.slug, tz: zone.name}) }}">Choose another time</a></small></p>
+    </div>
+    {{ form_start(form, {attr: {class: 'stack panel'}}) }}
         {{ form_widget(form) }}
         <button class="main">Book this time</button>
     {{ form_end(form) }}
+    </div>
 {% endblock %}

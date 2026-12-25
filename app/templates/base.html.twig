@@ -4,12 +4,13 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{% block title %}Nordstreet{% endblock %}</title>
+    <link rel="icon" href="/icon.svg">
     <link rel="stylesheet" href="/style.css">
 </head>
 <body>
     <header>
         <div>
-            <a class="brand" href="{{ path('home') }}">Nordstreet</a>
+            <a class="brand" href="{{ path('home') }}"><svg viewBox="0 0 54 34" aria-hidden="true"><path fill="#a03c2b" d="M0 34V14h4V9h4V4h6v5h4v5h4v20z"/><path fill="#c98a2b" d="M20 34V16l9-10 9 10v18z"/><path fill="#2b6152" d="M37 34V17l3-6h11l3 6v17z"/><path fill="#ffe7a6" d="M5 19h4v5H5zm8 0h4v5h-4zM27 19h4v5h-4zm14 2h4v5h-4zm6 0h4v5h-4z"/></svg>Nordstreet</a>
             <nav>
                 {% if app.user %}
                     <a href="{{ path('staff') }}">Bookings</a>
@@ -24,7 +25,7 @@
             </nav>
         </div>
     </header>
-    <main>
+    <main class="{% block width %}{% endblock %}">
         {% for type, messages in app.flashes %}
             {% for message in messages %}<p class="flash {{ type }}" role="status">{{ message }}</p>{% endfor %}
         {% endfor %}

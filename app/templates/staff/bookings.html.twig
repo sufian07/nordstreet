@@ -1,29 +1,32 @@
 {% extends 'base.html.twig' %}
 {% block title %}Bookings · Nordstreet{% endblock %}
+{% block width %}narrow{% endblock %}
 {% block body %}
     <h1>Upcoming bookings</h1>
-    <p>Times are in {{ zone.name|replace({'_': ' '}) }}.</p>
+    <p class="lead">Times are in {{ zone.name|replace({'_': ' '}) }}.</p>
     {% if bookings %}
-        <div class="scroll"><table>
-            <thead><tr><th>When</th>{% if app.user.admin %}<th>With</th>{% endif %}<th>Customer</th><th>Note</th><th><span class="hidden">Action</span></th></tr></thead>
-            <tbody>
-            {% for booking in bookings %}
-                <tr>
-                    <td>{{ booking.startsAt|date('D j M, H:i', zone) }} to {{ booking.endsAt|date('H:i', zone) }}</td>
-                    {% if app.user.admin %}<td>{{ booking.staff.name }}</td>{% endif %}
-                    <td>{{ booking.customerName }}<br><a href="mailto:{{ booking.customerEmail|url_encode }}">{{ booking.customerEmail }}</a></td>
-                    <td>{{ booking.note }}</td>
-                    <td>{% if booking.canBeCancelled(now) %}
-                        <form method="post" action="{{ path('staff_cancel', {id: booking.id}) }}">
-                            <input type="hidden" name="_token" value="{{ csrf_token('cancel') }}">
-                            <button aria-label="Cancel the appointment with {{ booking.customerName }}">Cancel</button>
-                        </form>
-                    {% endif %}</td>
-                </tr>
-            {% endfor %}
-            </tbody>
-        </table></div>
+        {% for day, items in bookings|reduce((days, b) => days|merge({(b.startsAt|date('l j F', zone)): (days[b.startsAt|date('l j F', zone)] ?? [])|merge([b])}), {}) %}
+            <h2 class="day">{{ day }}</h2>
+            <ul class="bookings">
+                {% for booking in items %}
+                    <li class="booking">
+                        <time datetime="{{ booking.startsAt|date('c', zone) }}">{{ booking.startsAt|date('H:i', zone) }} <small>to {{ booking.endsAt|date('H:i', zone) }}</small></time>
+                        <div>
+                            <p><strong>{{ booking.customerName }}</strong>{% if app.user.admin %} with {{ booking.staff.name }}{% endif %}</p>
+                            <p><a href="mailto:{{ booking.customerEmail|url_encode }}">{{ booking.customerEmail }}</a></p>
+                            {% if booking.note %}<p class="customer-note">{{ booking.note }}</p>{% endif %}
+                        </div>
+                        {% if booking.canBeCancelled(now) %}
+                            <form method="post" action="{{ path('staff_cancel', {id: booking.id}) }}">
+                                <input type="hidden" name="_token" value="{{ csrf_token('cancel') }}">
+                                <button aria-label="Cancel the appointment with {{ booking.customerName }}">Cancel</button>
+                            </form>
+                        {% endif %}
+                    </li>
+                {% endfor %}
+            </ul>
+        {% endfor %}
     {% else %}
-        <p>Nothing is booked.</p>
+        <p class="panel">Nothing is booked.</p>
     {% endif %}
 {% endblock %}

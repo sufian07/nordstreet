@@ -2,7 +2,7 @@
 {% block title %}{{ staff.name }} · Nordstreet{% endblock %}
 {% block body %}
     <h1>{{ staff.name }}</h1>
-    <p>Choose a time for a {{ staff.slotMinutes }}-minute appointment.</p>
+    <p class="lead">Choose a time for a {{ staff.slotMinutes }}-minute appointment.</p>
 
     <form method="get" class="zone">
         <input type="hidden" name="from" value="{{ from|date('Y-m-d', false) }}">
@@ -15,21 +15,25 @@
     </form>
 
     <nav class="weeks" aria-label="Dates">
-        {% if previous %}<a rel="prev" href="{{ path('slots', {slug: staff.slug, from: previous|date('Y-m-d', false), tz: zone.name}) }}">Earlier</a>{% endif %}
-        <span>{{ from|date('j F', false) }} to {{ until|date('j F Y', false) }}</span>
-        {% if next %}<a rel="next" href="{{ path('slots', {slug: staff.slug, from: next|date('Y-m-d', false), tz: zone.name}) }}">Later</a>{% endif %}
+        {% if previous %}<a class="button" rel="prev" href="{{ path('slots', {slug: staff.slug, from: previous|date('Y-m-d', false), tz: zone.name}) }}">Earlier</a>{% else %}<span></span>{% endif %}
+        <strong>{{ from|date('j F', false) }} to {{ until|date('j F Y', false) }}</strong>
+        {% if next %}<a class="button" rel="next" href="{{ path('slots', {slug: staff.slug, from: next|date('Y-m-d', false), tz: zone.name}) }}">Later</a>{% else %}<span></span>{% endif %}
     </nav>
 
+    {% if days %}<div class="street week">{% endif %}
     {% for slots in days %}
-        <h2>{{ slots[0].start|date('l j F', zone) }}</h2>
+        <section class="house">
+        <h2>{{ slots[0].start|date('l', zone) }} <span>{{ slots[0].start|date('j F', zone) }}</span></h2>
         <ul class="slots">
             {% for slot in slots %}
                 <li><a href="{{ path('book', {slug: staff.slug, start: slot.key, tz: zone.name}) }}">{{ slot.start|date('H:i', zone) }}</a></li>
             {% endfor %}
         </ul>
+        </section>
     {% else %}
-        <p>There are no free times in these days.{% if next %} Try later dates.{% endif %}</p>
+        <p class="panel">There are no free times in these days.{% if next %} Try later dates.{% endif %}</p>
     {% endfor %}
+    {% if days %}</div>{% endif %}
 
     <script>
         // Offers the visitor's own time zone. Without JavaScript the list still works.

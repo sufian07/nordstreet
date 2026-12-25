@@ -65,7 +65,7 @@ final class BookingTest extends AppTestCase
         self::assertStringNotContainsString($page, (string) $staff->getTextBody());
 
         $this->client->followRedirect();
-        self::assertSelectorTextContains('.note', '22:00');
+        self::assertSelectorTextContains('.visit', '22:00');
         self::assertResponseHeaderSame('Referrer-Policy', 'no-referrer');
     }
 

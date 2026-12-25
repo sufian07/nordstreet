@@ -1,1 +1,8 @@
-{% macro range(start, end, zone) %}<time datetime="{{ start|date('c', zone) }}">{{ start|date('l j F Y, H:i', zone) }}</time> to {{ end|date('H:i', zone) }} ({{ zone.name|replace({'_': ' '}) }}){% endmacro %}
+{% macro visit(name, start, end, zone) %}
+    <p><strong>{{ name }}</strong></p>
+    <time datetime="{{ start|date('c', zone) }}">
+        <span>{{ start|date('l j F Y', zone) }}</span>
+        <span class="hour">{{ start|date('H:i', zone) }} <small>to {{ end|date('H:i', zone) }}</small></span>
+    </time>
+    <span>{{ zone.name|replace({'_': ' '}) }} time</span>
+{% endmacro %}

@@ -2,6 +2,8 @@
 
 Appointment booking, built with Symfony 7.4, MySQL 8.4, nginx and PHP-FPM 8.5.
 
+![A week of free times, drawn as a street: each day is a house and each free time is a lit window](docs/booking.jpg)
+
 Customers pick a free time without making an account, get a confirmation email, and can cancel with the link in it. Staff sign in to set their working hours and see their bookings.
 
 For background jobs and talking to an unreliable outside system, see [Clearance](https://github.com/sufian07/clearance).
@@ -42,6 +44,7 @@ The lock also covers what the index cannot: bookings that overlap but start at d
 - **The cancel link** holds a random secret, and the database stores only its hash. Opening the link never cancels anything, because mail scanners open links. The customer has to press a button.
 - **Emails are sent after the booking is saved.** If the mail server is down, the booking stands, the customer still sees their page, and the error is logged.
 - **Abuse:** at most 10 bookings an hour from one connection, and sign-in slows down after 5 wrong passwords.
+- **The design** is one CSS file and no framework. It follows light and dark mode, and works on phones and without JavaScript.
 
 ## Test
 

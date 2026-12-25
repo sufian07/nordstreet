@@ -63,11 +63,11 @@ final class StaffTest extends AppTestCase
         $this->book(slug: 'ben');
 
         $this->signIn('ben');
-        self::assertCount(1, $this->client->followRedirect()->filter('tbody tr'));
+        self::assertCount(1, $this->client->followRedirect()->filter('.booking'));
         $this->client->request('GET', '/');
         $this->client->submitForm('Sign out');
         $this->signIn();
-        self::assertCount(2, $this->client->followRedirect()->filter('tbody tr'));
+        self::assertCount(2, $this->client->followRedirect()->filter('.booking'));
     }
 
     public function testShowsTheCustomersNoteAsPlainText(): void
@@ -78,8 +78,8 @@ final class StaffTest extends AppTestCase
         $this->signIn();
         $this->client->followRedirect();
 
-        self::assertSelectorNotExists('td script');
-        self::assertSelectorTextContains('tbody', '<script>alert(1)</script>');
+        self::assertSelectorNotExists('.booking script');
+        self::assertSelectorTextContains('.customer-note', '<script>alert(1)</script>');
     }
 
     public function testCancelsABookingAndEmailsBothSides(): void
@@ -102,7 +102,7 @@ final class StaffTest extends AppTestCase
         $this->book(slug: 'ben');
         $theirs = $this->em()->getRepository(Booking::class)->findOneBy([], ['id' => 'ASC']) ?? self::fail();
         $this->signIn('ben');
-        $token = $this->client->followRedirect()->filter('td input[name=_token]')->attr('value');
+        $token = $this->client->followRedirect()->filter('.booking input[name=_token]')->attr('value');
         $this->client->request('POST', "/staff/bookings/{$theirs->getId()}/cancel", ['_token' => $token]);
 
         self::assertResponseStatusCodeSame(403);

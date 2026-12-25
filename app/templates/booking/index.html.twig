@@ -3,10 +3,13 @@
 {% block body %}
     <h1>Book an appointment</h1>
     {% if people %}
-        <p>Who would you like to see?</p>
-        <ul class="people">
+        <p class="lead">Who would you like to see? Knock on their door to find a free time.</p>
+        <ul class="street people">
             {% for person in people %}
-                <li><a href="{{ path('slots', {slug: person.slug}) }}"><strong>{{ person.name }}</strong> <span>{{ person.slotMinutes }} minutes</span></a></li>
+                <li class="house"><a href="{{ path('slots', {slug: person.slug}) }}">
+                    <strong>{{ person.name }}</strong> <span>{{ person.slotMinutes }} minutes</span>
+                    <span class="front" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+                </a></li>
             {% endfor %}
         </ul>
     {% else %}
