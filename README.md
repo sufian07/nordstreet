@@ -4,6 +4,10 @@ Appointment booking, built with Symfony 7.4, MySQL 8.4, nginx and PHP-FPM 8.5.
 
 ![A week of free times, drawn as a street: each day is a house and each free time is a lit window](docs/booking.jpg)
 
+| Choose a person | Book a time | Staff bookings, in dark mode |
+|---|---|---|
+| ![Two houses, one for each person who can be booked](docs/people.jpg) | ![The booking form next to a house with one lit window showing the time](docs/details.jpg) | ![Upcoming bookings grouped by day](docs/staff.jpg) |
+
 Customers pick a free time without making an account, get a confirmation email, and can cancel with the link in it. Staff sign in to set their working hours and see their bookings.
 
 For background jobs and talking to an unreliable outside system, see [Clearance](https://github.com/sufian07/clearance).
@@ -57,7 +61,7 @@ docker compose exec php vendor/bin/php-cs-fixer check
 ## Limits
 
 - It is set up for local use only: passwords are local defaults, and the code is mounted from your disk.
-- An email that fails is logged, not sent again. A queue would fix that.
+- Emails are sent while the customer waits, so booking is slow when the mail server is down (12 seconds in my test). A failed email is logged, not sent again. A queue would fix both.
 - One set of hours per weekday: no lunch breaks or holidays yet.
 - The customer's email address is not checked before booking.
 - No payments, calendar sync or text messages.
